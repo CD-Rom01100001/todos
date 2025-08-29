@@ -17,14 +17,11 @@ const TodoForm: FC<TodoFormProps> = ({onAdd}) => {
     setValue('')// очищаем поле ввода
   }
 
-  useEffect(() => {
-    console.log(value)
-  }, [value])
-
   return (
-    <form onSubmit={handleSubmit} style={{display: 'flex', gap: '10px'}}>
+    <form onSubmit={handleSubmit} style={{display: 'flex', justifyContent: 'space-between', gap: '10px', width: '100%'}}>
       
       <TextField 
+        style={{width: '100%'}}
         value={value}
         onChange={(event) => setValue(event.target.value)}
         id="outlined-basic" 

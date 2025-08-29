@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import TodoForm from './components/TodoForm';
 import { useTodos } from './hooks/useTodos';
 import { Container, Typography, Button } from '@mui/material';
@@ -29,7 +29,7 @@ function App() {
 
 
 
-      <div style={{ display: 'flex', gap: '0 10px', marginTop: 16 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0 10px', marginTop: 16, padding: '0 20px' }}>
 
         <Typography style={{ display: 'flex', alignItems: 'center' }}>
           {remainingTodos} items left
