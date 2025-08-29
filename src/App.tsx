@@ -22,18 +22,47 @@ function App() {
   })
 
   return (
-    <Container maxWidth="sm" style={{ marginTop: 50 }}>
+    <Container maxWidth="sm" style={{ marginTop: 50, padding: 0, border: '1px solid #999' }}>
       <TodoForm onAdd={addTodo}/>
 
       <TodoList todos={filteredTodos} onToggle={toggleTodo} />
 
-      <Typography>
-        Количество оставшихся задач: {remainingTodos}
-      </Typography>
 
-      <Button onClick={clearCompleted} color="error" variant="outlined" style={{ marginTop: 8 }}>
-        Очистить выполненные
-      </Button>
+
+      <div style={{ display: 'flex', gap: '0 10px', marginTop: 16 }}>
+
+        <Typography style={{ display: 'flex', alignItems: 'center' }}>
+          {remainingTodos} items left
+        </Typography>
+
+        <Button 
+          variant={filter === "all" ? "contained" : "text"}
+          onClick={() => setFilter("all")}
+        >
+          All
+        </Button>
+
+        <Button 
+          variant={filter === "active" ? "contained" : "text"} 
+          onClick={() => setFilter("active")}
+        >
+          Active
+        </Button>
+
+        <Button  
+          variant={filter === "completed" ? "contained" : "text"} 
+          onClick={() => setFilter("completed")}
+        >
+          Completed
+        </Button>
+
+        <Button onClick={clearCompleted} color="error" variant="outlined">
+          Clear completed
+        </Button>
+
+      </div>
+
+     
     </Container>
   );
 }
