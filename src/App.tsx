@@ -1,10 +1,13 @@
 import React from 'react';
+import TodoForm from './components/TodoForm';
+import { Container } from '@mui/material';
 
 function App() {
+
   return (
-    <div>
-     
-    </div>
+    <Container maxWidth="sm" style={{ marginTop: 50 }}>
+      <TodoForm onAdd={(text: string)=>{}}/>
+    </Container>
   );
 }
 
